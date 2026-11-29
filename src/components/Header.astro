@@ -72,20 +72,24 @@ const links = [
   .header__logo {
     display: inline-flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 3px;
+    /* Alto del logo; el tagline se alinea con el texto "TATUX 3D" de la imagen,
+       que empieza al 153% del alto (medido en tatux-logo.png: x=324 de 212 px de alto). */
+    --logo-h: 26px;
     flex-shrink: 0;
     text-decoration: none;
   }
 
   .header__logo img {
-    height: 26px;
+    height: var(--logo-h);
     width: auto;
     display: block;
   }
 
   /* Tagline bajo el logo, en el mismo azul de la marca. */
   .header__tagline {
+    margin-left: calc(var(--logo-h) * 1.53);
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -174,8 +178,8 @@ const links = [
   }
 
   @media (min-width: 480px) {
-    .header__logo img {
-      height: 32px;
+    .header__logo {
+      --logo-h: 32px;
     }
 
     .header__cta {
