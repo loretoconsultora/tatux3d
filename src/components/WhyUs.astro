@@ -1,44 +1,49 @@
 ---
-const items = [
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+
+// Las fotos se leen de /public/portfolio/<key>/ al compilar, en orden numérico
+// (1, 2, 3…). La primera es la portada de la tarjeta.
+const photosFor = (key: string) => {
+  try {
+    return readdirSync(join(process.cwd(), "public", "portfolio", key))
+      .filter((file) => /\.(webp|jpe?g|png)$/i.test(file))
+      .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b))
+      .map((file) => `/portfolio/${key}/${file}`);
+  } catch {
+    return [];
+  }
+};
+
+const baseItems = [
   {
     key: "lideres",
     title: "Líderes en la Industria",
     detail: "Trabajamos con empresas del rubro industrial: piezas, moldes, refacciones, productos terminados y mucho más.",
-    images: ["/portfolio/lideres/1.jpg", "/portfolio/lideres/2.jpg"],
   },
   {
     key: "agencias",
     title: "Agencias de Publicidad",
     detail: "Hacemos realidad tu campaña con productos personalizados, a alta velocidad y sin límites de piezas.",
-    images: ["/portfolio/agencias/1.jpg", "/portfolio/agencias/2.jpg"],
   },
   {
     key: "arquitectura",
     title: "Arquitectura y Diseño Industrial",
     detail: "Transformá planos en maquetas tangibles listas para presentar — ideal para validar ideas y mostrar tu proyecto a clientes o profesores.",
-    images: ["/portfolio/arquitectura/1.jpg", "/portfolio/arquitectura/2.jpg"],
   },
   {
     key: "interiores",
     title: "Diseño de Interiores y Decoración",
     detail: "Lámparas, productos de iluminación, piezas decorativas y muebles, listos para uso personal o para vender toda una línea a catálogo.",
-    images: [
-      "/portfolio/interiores/1.jpg",
-      "/portfolio/interiores/2.jpg",
-      "/portfolio/interiores/3.jpg",
-      "/portfolio/interiores/4.jpg",
-      "/portfolio/interiores/5.jpg",
-      "/portfolio/interiores/6.jpg",
-      "/portfolio/interiores/7.jpg",
-    ],
   },
   {
     key: "merch",
     title: "Merch",
     detail: "El merch que funciona es el que identifica a tu empresa: desde mates hasta llaveros personalizados, con alto sentido de identidad y funcionalidad.",
-    images: ["/portfolio/merch/1.jpg"],
   },
 ];
+
+const items = baseItems.map((item) => ({ ...item, images: photosFor(item.key) }));
 ---
 
 <section id="industrias" class="section why">
@@ -58,7 +63,7 @@ const items = [
             data-portfolio-images={JSON.stringify(item.images)}
           >
             <div class="why__card-photo">
-              <img src={item.images[0]} alt={item.title} loading="lazy" />
+              <img src={item.images[0]} alt={item.title} width="1350" height="1080" loading="lazy" decoding="async" />
             </div>
             <div class="why__card-body">
               <p class="why__card-title">{item.title}</p>
@@ -126,14 +131,14 @@ const items = [
   }
 
   .why__card-photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 5 / 4; /* fotos de 1350x1080 */
     overflow: hidden;
     background: var(--color-bg-soft);
   }
 
   .why__card-photo img {
     width: 100%;
-    height: 100%;
+    height: 100%; /* ocupa el recuadro 5:4 (ignora el alto del atributo) */
     object-fit: cover;
     display: block;
   }
