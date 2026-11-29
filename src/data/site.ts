@@ -141,7 +141,7 @@ export const siteConfig = {
     eyebrow: "Granjas aliadas",
     // Fotos de la granja de TATUX: subilas a /public/granja/ con estos nombres.
     // Las que no existan se muestran como recuadro de espera.
-    photos: ["/granja/granja-1.jpg", "/granja/granja-2.jpg", "/granja/granja-3.jpg"],
+    photos: ["/granja/granja-1.png", "/granja/granja-2.png", "/granja/granja-3.png"],
     title: "¿Tenés una granja de impresión 3D y los pedidos te desbordan?",
     subtitle: "Delegá tu pedido en nosotros. Producimos por vos, con calidad y en el plazo que necesitás.",
     points: [
