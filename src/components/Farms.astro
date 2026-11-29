@@ -7,7 +7,10 @@ const { farms, contact } = siteConfig;
 
 // Se revisa al compilar qué fotos ya están subidas en /public/granja/.
 const publicDir = join(process.cwd(), "public");
-const photos = farms.photos.map((src) => ({ src, exists: existsSync(join(publicDir, src)) }));
+const photos = farms.photos.map((src) => {
+  const webp = src.replace(/\.(png|jpe?g)$/i, ".webp");
+  return { src, exists: existsSync(join(publicDir, src)), webp: webp !== src && existsSync(join(publicDir, webp)) ? webp : null };
+});
 ---
 
 <section id="granjas" class="section farms">
@@ -22,7 +25,10 @@ const photos = farms.photos.map((src) => ({ src, exists: existsSync(join(publicD
       {
         photos.map((photo, index) =>
           photo.exists ? (
-            <img src={photo.src} alt={`Granja de impresión 3D de TATUX — foto ${index + 1}`} loading="lazy" />
+            <picture>
+              {photo.webp && <source srcset={photo.webp} type="image/webp" />}
+              <img src={photo.src} alt={`Granja de impresión 3D de TATUX — foto ${index + 1}`} width="1350" height="1080" loading="lazy" decoding="async" />
+            </picture>
           ) : (
             <div class="farms__photo-placeholder">Foto de la granja {index + 1}</div>
           ),
