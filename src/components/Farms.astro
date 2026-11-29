@@ -17,8 +17,11 @@ const photos = farms.photos.map((src) => {
   <div class="container farms__inner">
     <div class="farms__content">
       <p class="eyebrow farms__eyebrow">{farms.eyebrow}</p>
-      <h2 class="farms__title">{farms.title}</h2>
-      <p class="farms__subtitle">{farms.subtitle}</p>
+      <h2 class="farms__title">
+        {farms.titleMain}
+        <span class="farms__title-rest">{farms.titleRest}</span>
+      </h2>
+      <p class="farms__subtitle"><strong>{farms.subtitleLead}</strong> {farms.subtitle}</p>
     </div>
 
     <div class="farms__photos">
@@ -81,6 +84,17 @@ const photos = farms.photos.map((src) => {
     font-size: clamp(1.5rem, 3vw, 2.15rem);
     color: var(--color-blue-deep);
     line-height: 1.2;
+  }
+
+  .farms__title-rest {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.55em;
+    line-height: 1.3;
+  }
+
+  .farms__subtitle strong {
+    color: var(--color-blue-deep);
   }
 
   .farms__subtitle {

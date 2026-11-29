@@ -1,11 +1,11 @@
 ---
 import { siteConfig } from "../data/site";
 
-const { stats } = siteConfig;
+const { stats, contact } = siteConfig;
 const faqs = [
   {
     q: "¿Tiempo de producción?",
-    a: "El prototipo inicial lo entregamos en menos de 24 horas. Los tiempos de producción en serie dependen del volumen y la complejidad de la pieza; lo definimos juntos en tu cita.",
+    a: "El prototipo inicial lo entregamos en menos de 24 horas. Los tiempos de producción en serie dependen del volumen y la complejidad de la pieza; lo definimos juntos en tu cotización.",
   },
   {
     q: "¿Volumen mínimo?",
@@ -18,6 +18,11 @@ const faqs = [
   {
     q: "¿Qué materiales usan?",
     a: `Imprimimos en ${stats.materials.slice(0, -1).join(", ")} y ${stats.materials.at(-1)}, con piezas multicolor de hasta ${stats.maxColors} colores y gran escala (hasta ${stats.maxHeight} de altura).`,
+  },
+  {
+    q: "¿Dónde están ubicados?",
+    a: `Estamos en ${contact.address}.`,
+    link: { href: contact.mapsUrl, label: "Ver en Google Maps" },
   },
   {
     q: "¿Hacen envíos?",
@@ -38,7 +43,17 @@ const faqs = [
         faqs.map((item) => (
           <details class="faq__item">
             <summary>{item.q}</summary>
-            <p>{item.a}</p>
+            <p>
+              {item.a}
+              {"link" in item && item.link && (
+                <>
+                  {" "}
+                  <a href={item.link.href} target="_blank" rel="noopener noreferrer">
+                    {item.link.label}
+                  </a>
+                </>
+              )}
+            </p>
           </details>
         ))
       }
@@ -96,6 +111,11 @@ const faqs = [
 
   .faq__item[open] summary::after {
     content: "\2303";
+  }
+
+  .faq__item p a {
+    color: var(--color-blue-electric);
+    font-weight: 700;
   }
 
   .faq__item p {

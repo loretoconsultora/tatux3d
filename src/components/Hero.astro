@@ -2,7 +2,6 @@
 import { siteConfig } from "../data/site";
 import HeroVideo from "./HeroVideo.astro";
 import BookingFormCard from "./BookingFormCard.astro";
-import ArgentinaFlagIcon from "./ArgentinaFlagIcon.astro";
 
 const whatsappHref = siteConfig.contact.whatsapp;
 ---
@@ -10,11 +9,10 @@ const whatsappHref = siteConfig.contact.whatsapp;
 <section id="top" class="hero aura-blue-mint">
   <div class="container hero__grid">
     <div class="hero__content">
-      <p class="hero__badge">Aliados en Producción, ubicados en <span class="hero__badge-nowrap">Argentina <ArgentinaFlagIcon /></span></p>
 
       <h1 class="hero__title">
         <span class="hero__title-lead">De la idea a la realidad:</span>
-        Tu producción <span class="hero__title-accent">en 3D</span>
+        Tu producción <span class="hero__title-accent">en&nbsp;3D</span>
       </h1>
 
       <div class="hero__pitch">
@@ -28,7 +26,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
       </div>
 
       <div class="hero__ctas">
-        <button type="button" class="btn btn-solid hero__cta" data-open-modal="booking">Agendar Llamada de Cotización</button>
+        <button type="button" class="btn btn-solid hero__cta" data-open-modal="booking">Realizar cotización</button>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn-outline hero__whatsapp">
           <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true">
             <path
@@ -70,23 +68,6 @@ const whatsappHref = siteConfig.contact.whatsapp;
   .hero__content,
   .hero__panel {
     display: contents;
-  }
-
-  .hero__badge {
-    order: 1;
-    justify-self: start;
-    display: inline-block;
-    background: rgba(3, 42, 242, 0.08);
-    border: 1px solid rgba(3, 42, 242, 0.16);
-    border-radius: var(--radius-full);
-    padding: 8px clamp(12px, 3.5vw, 18px);
-    font-size: clamp(0.72rem, 3.3vw, 0.85rem);
-    font-weight: 700;
-    color: var(--color-blue-electric);
-  }
-
-  .hero__badge-nowrap {
-    white-space: nowrap;
   }
 
   .hero__title {
@@ -181,11 +162,15 @@ const whatsappHref = siteConfig.contact.whatsapp;
     /* Desktop: restore both wrappers as real boxes, each its own grid
        column, so video+form stack independently of the left column's
        row heights instead of sharing grid tracks with it. */
+    /* La columna izquierda se estira al alto del formulario y reparte el
+       espacio sobrante, así los botones terminan a la par del formulario. */
     .hero__content {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      justify-content: space-between;
+      align-self: stretch;
+      gap: 18px;
       min-width: 0;
     }
 
@@ -203,7 +188,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
     }
 
     .hero__title {
-      font-size: clamp(1.9rem, 2.9vw, 2.4rem);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
     }
 
     .hero__bullets {

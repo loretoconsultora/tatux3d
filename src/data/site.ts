@@ -26,7 +26,7 @@ export const siteConfig = {
   // ── Contacto (confirmados) ────────────────────────────────────────────────
   contact: {
     address: "Aguero 778, CABA",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aguero+778%2C+CABA",
+    mapsUrl: "https://maps.app.goo.gl/R4YX6GRNQbytpN4n7",
     // Llamadas: línea personal de Iair (la comercial solo tiene WhatsApp).
     phone: "+54 9 11 6538-0101",
     phoneHref: "tel:+5491165380101",
@@ -80,6 +80,9 @@ export const siteConfig = {
   heroVideoUrl: "https://youtu.be/F18dNYVsYVQ",
   heroVideoFallbackUrl: "https://youtu.be/F18dNYVsYVQ",
   heroVideoPoster: "/services/produccion-serie.jpg",
+  // Zoom del video de YouTube del hero para recortar el borde blanco que trae
+  // el propio video (1 = sin recorte). Subir o bajar de a 0.01 si hace falta.
+  heroVideoCrop: 1.085,
 
   // ── Entrevista ────────────────────────────────────────────────────────────
   // Link de YouTube de la entrevista (respeta el "&t=" de inicio). Vacío = placeholder.
@@ -143,8 +146,12 @@ export const siteConfig = {
     // foto hay una versión .webp con el mismo nombre, se usa esa (pesa menos).
     // Las que no existan se muestran como recuadro de espera.
     photos: ["/granja/granja-1.jpg", "/granja/granja-2.jpg", "/granja/granja-3.jpg"],
-    title: "¿Tenés una granja de impresión 3D y los pedidos te desbordan?",
-    subtitle: "Delegá tu pedido en nosotros. Producimos por vos, con calidad y en el plazo que necesitás.",
+    // El título se muestra en dos tamaños: titleMain grande y titleRest más chico.
+    titleMain: "¿Tenés una granja de impresión 3D",
+    titleRest: "y los pedidos te desbordan?",
+    // subtitleLead va en negrita.
+    subtitleLead: "Delegá tu pedido en nosotros.",
+    subtitle: "Producimos por vos, con calidad y en el plazo que necesitás.",
     points: [
       "Capacidad extra para picos de demanda.",
       "Producción en serie con control de calidad.",

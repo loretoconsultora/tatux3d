@@ -5,6 +5,7 @@ import { parseVideoUrl } from "../lib/video";
 // Uses the new hero video when it's set; falls back to the previous one.
 const source = parseVideoUrl(siteConfig.heroVideoUrl || siteConfig.heroVideoFallbackUrl);
 const poster = siteConfig.heroVideoPoster;
+const crop = siteConfig.heroVideoCrop ?? 1;
 ---
 
 <div class={`hero-video hero-video--${source.kind}`}>
@@ -21,7 +22,8 @@ const poster = siteConfig.heroVideoPoster;
         loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
-        style={`background-image: url('${poster}')`}
+        class="hero-video__yt"
+        style={`background-image: url('${poster}'); --crop: ${crop}`}
       />
     )
   }
@@ -66,6 +68,13 @@ const poster = siteConfig.heroVideoPoster;
     max-width: 400px;
     margin-inline: auto;
     background: #ffffff;
+  }
+
+  /* Agranda el reproductor para que el borde blanco del propio video quede
+     fuera del recuadro redondeado. */
+  .hero-video__yt {
+    transform: scale(var(--crop, 1));
+    transform-origin: center;
   }
 
   .hero-video iframe {
