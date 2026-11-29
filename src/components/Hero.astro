@@ -24,6 +24,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
           <li>Producción sin mínimos ni límites de volumen</li>
           <li>Producción bajo demanda</li>
           <li>Velocidad, flexibilidad y calidad premium</li>
+          <li>Más de {siteConfig.stats.printers} impresoras en producción para tu proyecto</li>
         </ul>
       </div>
 
@@ -38,12 +39,13 @@ const whatsappHref = siteConfig.contact.whatsapp;
           Conversar por WhatsApp
         </a>
       </div>
-    </div>
 
-    <div class="hero__panel">
       <div class="hero__video-slot">
         <HeroVideo />
       </div>
+    </div>
+
+    <div class="hero__panel">
       <div class="hero__form-slot">
         <BookingFormCard formId="hero-booking" origin="Hero" />
       </div>
@@ -106,6 +108,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
   .hero__video-slot {
     order: 3;
     min-width: 0;
+    width: 100%;
   }
 
   .hero__pitch {
@@ -188,6 +191,12 @@ const whatsappHref = siteConfig.contact.whatsapp;
       flex-direction: column;
       gap: 20px;
       min-width: 0;
+    }
+
+    /* Escritorio: el video va al final de la columna izquierda, después de los botones. */
+    .hero__video-slot {
+      order: 6;
+      margin-top: 8px;
     }
 
     .hero__ctas {

@@ -9,15 +9,20 @@ const { machines } = siteConfig;
   <div class="container">
     <div class="machines-home__header">
       <p class="eyebrow machines-home__eyebrow">Venta de impresoras</p>
+      {machines.comingSoon && <p class="machines-home__badge">Próximamente</p>}
       <h2 class="machines-home__title">{machines.teaserTitle}</h2>
       <p class="machines-home__text">{machines.teaserText}</p>
     </div>
 
     <MachineCards />
 
-    <p class="machines-home__more">
-      <a href="/maquinas">Ver capacitación y soporte →</a>
-    </p>
+    {
+      !machines.comingSoon && (
+        <p class="machines-home__more">
+          <a href="/maquinas">Ver capacitación y soporte →</a>
+        </p>
+      )
+    }
   </div>
 </section>
 
@@ -31,6 +36,17 @@ const { machines } = siteConfig;
   .machines-home__eyebrow {
     color: var(--color-blue-electric);
     margin-bottom: 8px;
+  }
+
+  .machines-home__badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    background: var(--color-green-neon);
+    color: var(--color-blue-deep);
+    font-weight: 700;
+    font-size: 0.85rem;
   }
 
   .machines-home__title {

@@ -2,7 +2,7 @@
 // .mp4/.webm file) into something we can render.
 
 export type VideoSource =
-  | { kind: "youtube"; id: string; embedUrl: string }
+  | { kind: "youtube"; id: string; embedUrl: string; start: number }
   | { kind: "instagram"; embedUrl: string }
   | { kind: "file"; src: string }
   | { kind: "none" };
@@ -16,7 +16,12 @@ export function parseVideoUrl(url: string | undefined | null): VideoSource {
   const yt = value.match(
     /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/,
   );
-  if (yt) return { kind: "youtube", id: yt[1], embedUrl: `https://www.youtube.com/embed/${yt[1]}` };
+  if (yt) {
+    // Respeta el segundo de inicio del link (?t=95s, &t=1m35s, ?start=95).
+    const t = value.match(/[?&](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?(?:&|$)/);
+    const start = t ? Number(t[1] ?? 0) * 3600 + Number(t[2] ?? 0) * 60 + Number(t[3] ?? 0) : 0;
+    return { kind: "youtube", id: yt[1], embedUrl: `https://www.youtube.com/embed/${yt[1]}`, start };
+  }
 
   const ig = value.match(/instagram\.com\/(?:[^/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
   if (ig) {

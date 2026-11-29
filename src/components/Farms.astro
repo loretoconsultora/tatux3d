@@ -1,15 +1,33 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { siteConfig } from "../data/site";
 
 const { farms, contact } = siteConfig;
+
+// Se revisa al compilar qué fotos ya están subidas en /public/granja/.
+const publicDir = join(process.cwd(), "public");
+const photos = farms.photos.map((src) => ({ src, exists: existsSync(join(publicDir, src)) }));
 ---
 
 <section id="granjas" class="section farms">
   <div class="container farms__inner">
     <div class="farms__content">
-      <p class="eyebrow farms__eyebrow">Para granjas de impresión 3D</p>
+      <p class="eyebrow farms__eyebrow">{farms.eyebrow}</p>
       <h2 class="farms__title">{farms.title}</h2>
       <p class="farms__subtitle">{farms.subtitle}</p>
+    </div>
+
+    <div class="farms__photos">
+      {
+        photos.map((photo, index) =>
+          photo.exists ? (
+            <img src={photo.src} alt={`Granja de impresión 3D de TATUX — foto ${index + 1}`} loading="lazy" />
+          ) : (
+            <div class="farms__photo-placeholder">Foto de la granja {index + 1}</div>
+          ),
+        )
+      }
     </div>
 
     <div class="card-soft farms__card">
@@ -64,6 +82,33 @@ const { farms, contact } = siteConfig;
     font-size: 1.05rem;
     margin-top: 16px;
     max-width: 520px;
+  }
+
+  .farms__photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .farms__photos img,
+  .farms__photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+  }
+
+  .farms__photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(3, 42, 242, 0.5);
+    background: #ffffff;
+    border: 2px dashed rgba(3, 42, 242, 0.18);
   }
 
   .farms__card {
@@ -127,7 +172,14 @@ const { farms, contact } = siteConfig;
   @media (min-width: 900px) {
     .farms__inner {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 56px;
+      column-gap: 56px;
+      row-gap: 32px;
+    }
+
+    /* Fotos a lo ancho, arriba del texto y del cuadro de beneficios. */
+    .farms__photos {
+      grid-column: 1 / -1;
+      grid-row: 1;
     }
   }
 </style>

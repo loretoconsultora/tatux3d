@@ -4,9 +4,9 @@ import { siteConfig } from "../data/site";
 const { stats } = siteConfig;
 const items = [
   { title: "Desarrollo de producto", detail: "Diseño industrial de tu pieza, de la idea a la producción.", image: "/services/desarrollo-producto.jpg" },
-  { title: "Producción en serie", detail: `Contamos con más de ${stats.printers} impresoras 3D.`, image: "/services/produccion-serie.jpg" },
+  { title: "Producción en serie", detail: `Más de ${stats.printers} impresoras 3D en producción.`, image: "/services/produccion-serie.jpg" },
   { title: "Impresión Multicolor", detail: `Piezas de hasta ${stats.maxColors} colores.`, image: "/services/multicolor.jpg" },
-  { title: "Materiales técnicos", detail: `Imprimimos en ${stats.materials.join(" y ")}.`, image: "/services/materiales-tecnicos.jpg" },
+  { title: "Materiales técnicos", detail: `Imprimimos en ${stats.materials.slice(0, -1).join(", ")} y ${stats.materials.at(-1)}.`, image: "/services/materiales-tecnicos.jpg" },
   { title: "Impresión a Gran Escala", detail: `Piezas de hasta ${stats.maxHeight} de altura.`, image: "/services/gran-escala.jpg" },
 ];
 ---

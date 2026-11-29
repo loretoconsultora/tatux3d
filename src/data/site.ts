@@ -27,13 +27,16 @@ export const siteConfig = {
   contact: {
     address: "Aguero 778, CABA",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aguero+778%2C+CABA",
-    phone: "+54 9 11 3680-1900",
-    phoneHref: "tel:+5491136801900",
+    // Llamadas: línea personal de Iair (la comercial solo tiene WhatsApp).
+    phone: "+54 9 11 6538-0101",
+    phoneHref: "tel:+5491165380101",
+    // WhatsApp: línea comercial.
+    whatsappDisplay: "+54 9 11 3680-1900",
     whatsapp: "https://wa.link/x815lx",
     // Mismo número, en formato que permite mensaje predeterminado (?text=).
     whatsappNumber: "5491136801900",
-    instagramHandle: "@tatux3d.ar",
-    instagram: "https://www.instagram.com/tatux3d.ar/",
+    instagramHandle: "@tatux3d.arg",
+    instagram: "https://www.instagram.com/tatux3d.arg/",
     facebookHandle: "tatux3d.granjadeimpresion3d",
     facebook: "https://www.facebook.com/tatux3d.granjadeimpresion3d",
     tiktok: "https://www.tiktok.com/@tatux3d.ar",
@@ -43,11 +46,11 @@ export const siteConfig = {
   calendlyUrl: "https://calendly.com/contacto-tatux3d/tatux-3d-diagnostico-de-produccion",
   appointmentName: "Llamada",
 
-  // ── Datos a validar con Iair (NO cambiar hasta que confirme) ──────────────
+  // ── Cifras (confirmadas por Iair el 25/11/2026) ───────────────────────────
   stats: {
-    printers: "30",
-    companies: "+100",
-    materials: ["ABS", "Nylon"],
+    printers: "40",
+    companies: "+200",
+    materials: ["ABS", "ASA", "Nylon", "PLA", "PETG", "flexible"],
     maxHeight: "1 metro",
     maxColors: "4",
   },
@@ -79,8 +82,8 @@ export const siteConfig = {
   heroVideoPoster: "/services/produccion-serie.jpg",
 
   // ── Entrevista ────────────────────────────────────────────────────────────
-  // PENDIENTE: link de YouTube de la entrevista. Vacío = placeholder.
-  interviewVideoUrl: "",
+  // Link de YouTube de la entrevista (respeta el "&t=" de inicio). Vacío = placeholder.
+  interviewVideoUrl: "https://www.youtube.com/watch?v=1tsh0equBRA&t=95s",
 
   // ── Video "¿Por qué agendar tu Llamada?" ──────────────────────────────────
   bookingVideoId: "gsOjSXkNw_g",
@@ -134,6 +137,11 @@ export const siteConfig = {
 
   // ── Granjas de impresión 3D ───────────────────────────────────────────────
   farms: {
+    navLabel: "¿Tenés una granja?",
+    eyebrow: "Granjas aliadas",
+    // Fotos de la granja de TATUX: subilas a /public/granja/ con estos nombres.
+    // Las que no existan se muestran como recuadro de espera.
+    photos: ["/granja/granja-1.jpg", "/granja/granja-2.jpg", "/granja/granja-3.jpg"],
     title: "¿Tenés una granja de impresión 3D y los pedidos te desbordan?",
     subtitle: "Delegá tu pedido en nosotros. Producimos por vos, con calidad y en el plazo que necesitás.",
     points: [
@@ -148,6 +156,8 @@ export const siteConfig = {
 
   // ── Venta de máquinas ─────────────────────────────────────────────────────
   machines: {
+    // Venta en pausa por el proveedor: muestra "Próximamente" y desactiva los botones.
+    comingSoon: true,
     teaserTitle: "¿Querés tu propia producción 3D?",
     teaserText:
       "También vendemos impresoras 3D, con la capacitación y el soporte de quienes producen con ellas todos los días.",

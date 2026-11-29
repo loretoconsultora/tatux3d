@@ -13,7 +13,7 @@ const video = parseVideoUrl(siteConfig.interviewVideoUrl);
       {
         video.kind === "youtube" ? (
           <iframe
-            src={`${video.embedUrl}?rel=0`}
+            src={`${video.embedUrl}?rel=0${video.start ? `&start=${video.start}` : ""}`}
             title="Entrevista a Iair, fundador de TATUX 3D"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

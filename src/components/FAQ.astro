@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "¿Qué materiales usan?",
-    a: `Imprimimos en ${stats.materials.join(" y ")}, con piezas multicolor de hasta ${stats.maxColors} colores y gran escala (hasta ${stats.maxHeight} de altura).`,
+    a: `Imprimimos en ${stats.materials.slice(0, -1).join(", ")} y ${stats.materials.at(-1)}, con piezas multicolor de hasta ${stats.maxColors} colores y gran escala (hasta ${stats.maxHeight} de altura).`,
   },
   {
     q: "¿Hacen envíos?",
