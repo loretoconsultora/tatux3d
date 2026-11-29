@@ -12,7 +12,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
 
       <h1 class="hero__title">
         <span class="hero__title-lead">De la idea a la realidad:</span>
-        Tu producción <span class="hero__title-accent">en&nbsp;3D</span>
+        <span class="hero__title-main">Tu producción <span class="hero__title-accent">en 3D</span></span>
       </h1>
 
       <div class="hero__pitch">
@@ -70,17 +70,24 @@ const whatsappHref = siteConfig.contact.whatsapp;
     display: contents;
   }
 
+  /* "Tu producción en 3D" siempre en un renglón: el tamaño se ajusta al ancho
+     disponible (el texto mide ~14.6 veces su tamaño de letra). */
   .hero__title {
     order: 2;
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-size: min(2.75rem, calc((100vw - 48px) / 14.6));
     line-height: 1.15;
     text-align: left;
     color: var(--color-blue-deep);
   }
 
+  .hero__title-main {
+    display: block;
+    white-space: nowrap;
+  }
+
   .hero__title-lead {
     display: block;
-    font-size: 0.5em;
+    font-size: clamp(0.95rem, 2.4vw, 1.375rem);
     font-weight: 400;
     margin-bottom: 6px;
   }
@@ -170,6 +177,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
       align-items: flex-start;
       justify-content: space-between;
       align-self: stretch;
+      container-type: inline-size;
       gap: 18px;
       min-width: 0;
     }
@@ -188,7 +196,7 @@ const whatsappHref = siteConfig.contact.whatsapp;
     }
 
     .hero__title {
-      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-size: min(2.75rem, calc(100cqi / 14.6));
     }
 
     .hero__bullets {
