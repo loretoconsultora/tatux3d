@@ -7,20 +7,26 @@ const { machines } = siteConfig;
 
 <section id="maquinas" class="section machines-home aura-mint">
   <div class="container">
-    <div class="machines-home__header">
-      <p class="eyebrow machines-home__eyebrow">Venta de impresoras</p>
-      {machines.comingSoon && <p class="machines-home__badge">Próximamente</p>}
-      <h2 class="machines-home__title">{machines.teaserTitle}</h2>
-      <p class="machines-home__text">{machines.teaserText}</p>
-    </div>
-
-    <MachineCards />
-
     {
-      !machines.comingSoon && (
-        <p class="machines-home__more">
-          <a href="/maquinas">Ver capacitación y soporte →</a>
-        </p>
+      machines.comingSoon ? (
+        <div class="machines-home__header machines-home__header--soon">
+          <h2 class="machines-home__title">Venta de impresoras</h2>
+          <p class="machines-home__soon">Próximamente</p>
+        </div>
+      ) : (
+        <>
+          <div class="machines-home__header">
+            <p class="eyebrow machines-home__eyebrow">Venta de impresoras</p>
+            <h2 class="machines-home__title">{machines.teaserTitle}</h2>
+            <p class="machines-home__text">{machines.teaserText}</p>
+          </div>
+
+          <MachineCards />
+
+          <p class="machines-home__more">
+            <a href="/maquinas">Ver capacitación y soporte →</a>
+          </p>
+        </>
       )
     }
   </div>
@@ -33,25 +39,25 @@ const { machines } = siteConfig;
     text-align: center;
   }
 
+  .machines-home__header--soon {
+    margin-bottom: 0;
+  }
+
   .machines-home__eyebrow {
     color: var(--color-blue-electric);
     margin-bottom: 8px;
   }
 
-  .machines-home__badge {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 6px 16px;
-    border-radius: var(--radius-full);
-    background: var(--color-green-neon);
-    color: var(--color-blue-deep);
-    font-weight: 700;
-    font-size: 0.85rem;
-  }
-
   .machines-home__title {
     font-size: clamp(1.6rem, 3vw, 2.25rem);
     color: var(--color-blue-deep);
+  }
+
+  .machines-home__soon {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: var(--color-blue-electric);
   }
 
   .machines-home__text {

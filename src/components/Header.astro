@@ -90,6 +90,9 @@ const links = [
   /* Tagline bajo el logo, en el mismo azul de la marca. */
   .header__tagline {
     margin-left: calc(var(--logo-h) * 1.53);
+    /* La imagen tiene aire debajo del texto (texto termina en y=143 de 212):
+       subimos el tagline para que quede pegado, un renglón abajo de "TATUX 3D". */
+    margin-top: calc(var(--logo-h) * -0.3);
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.04em;
