@@ -90,17 +90,31 @@ const photos = farms.photos.map((src) => {
     max-width: 520px;
   }
 
+  /* Siempre 3 fotos horizontales en una misma fila (más chicas en celular). */
   .farms__photos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .farms__photos {
+      gap: 12px;
+    }
+  }
+
+  .farms__photos picture {
+    display: block;
+    min-width: 0;
   }
 
   .farms__photos img,
   .farms__photo-placeholder {
+    display: block;
     width: 100%;
+    height: auto; /* sin esto el alto 1080 del atributo deformaba la foto */
     aspect-ratio: 5 / 4; /* fotos de 1350x1080 */
-    border-radius: var(--radius-lg);
+    border-radius: clamp(10px, 2vw, var(--radius-lg));
     object-fit: cover;
   }
 
