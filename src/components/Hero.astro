@@ -10,17 +10,16 @@ const whatsappHref = siteConfig.contact.whatsapp;
 <section id="top" class="hero aura-blue-mint">
   <div class="container hero__grid">
     <div class="hero__content">
-      <p class="hero__badge">Aliados en producción, 100% nacionales <ArgentinaFlagIcon /></p>
+      <p class="hero__badge">Aliados en Producción, ubicados en <span class="hero__badge-nowrap">Argentina <ArgentinaFlagIcon /></span></p>
 
       <h1 class="hero__title">
         <span class="hero__title-lead">De la idea a la realidad:</span>
-        producción ágil y rentable con <span class="hero__title-accent">impresión 3D</span>.
+        Tu producción <span class="hero__title-accent">en 3D</span>
       </h1>
 
       <div class="hero__pitch">
-        <p class="hero__pitch-lead">Somos tu aliado en producción 3D:</p>
         <ul class="hero__bullets">
-          <li>Revisión / Diseño de tu proyecto</li>
+          <li>Revisamos y/o Diseñamos tu proyecto</li>
           <li>Producción sin mínimos ni límites de volumen</li>
           <li>Producción bajo demanda</li>
           <li>Velocidad, flexibilidad y calidad premium</li>
@@ -80,10 +79,14 @@ const whatsappHref = siteConfig.contact.whatsapp;
     background: rgba(3, 42, 242, 0.08);
     border: 1px solid rgba(3, 42, 242, 0.16);
     border-radius: var(--radius-full);
-    padding: 8px 18px;
-    font-size: 0.85rem;
+    padding: 8px clamp(12px, 3.5vw, 18px);
+    font-size: clamp(0.72rem, 3.3vw, 0.85rem);
     font-weight: 700;
     color: var(--color-blue-electric);
+  }
+
+  .hero__badge-nowrap {
+    white-space: nowrap;
   }
 
   .hero__title {
@@ -193,19 +196,18 @@ const whatsappHref = siteConfig.contact.whatsapp;
       min-width: 0;
     }
 
-    /* Escritorio: el video va debajo del badge y antes del título. Título y
-       video más compactos para que la columna termine a la par del formulario. */
+    /* Escritorio: el video va debajo del badge y antes del título, a todo el
+       ancho de la columna para que termine a la par del formulario. */
     .hero__video-slot {
       order: 1;
-      max-width: 420px;
     }
 
     .hero__title {
-      font-size: clamp(1.7rem, 2.5vw, 2rem);
+      font-size: clamp(1.9rem, 2.9vw, 2.4rem);
     }
 
     .hero__bullets {
-      gap: 4px;
+      gap: 8px;
     }
 
     .hero__ctas {
